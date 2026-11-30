@@ -28,6 +28,8 @@ function Map({ city, offers, selectedOffer }: mapProps) {
 
   useEffect(() => {
     if (map) {
+      map.panTo([city.location.latitude, city.location.longitude]);
+
       offers.forEach((offer) => {
         leaflet
           .marker(
@@ -45,7 +47,7 @@ function Map({ city, offers, selectedOffer }: mapProps) {
           .addTo(map);
       });
     }
-  }, [map, offers, selectedOffer]);
+  }, [map, offers, selectedOffer, city]);
 
   return <div style={{ height: '579px' }} ref={mapRef}></div>;
 }
