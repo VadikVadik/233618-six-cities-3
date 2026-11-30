@@ -67,9 +67,9 @@ function OfferScreen({ header }: OfferScreenProprs) {
               <div className="offer__inside">
                 <h2 className="offer__inside-title">What&apos;s inside</h2>
                 <ul className="offer__inside-list">
-                  {goods.map((item) => (
-                    <li key={item} className="offer__inside-item">
-                      {item}
+                  {goods.map((good) => (
+                    <li key={good} className="offer__inside-item">
+                      {good}
                     </li>
                   ))}
                 </ul>

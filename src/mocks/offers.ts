@@ -118,16 +118,7 @@ const offers: Offer[] = [
   },
 ];
 
-const getNearOffers = (offerId: string): Offer[] => {
-  const result: Offer[] = [];
-
-  offers.forEach((offer) => {
-    if (result.length < 3 && offer.id !== offerId) {
-      result.push(offer);
-    }
-  });
-
-  return result;
-};
+const getNearOffers = (offerId: string) =>
+  offers.filter((offer) => offer.id !== offerId).slice(0, 3);
 
 export { offers, getNearOffers };
