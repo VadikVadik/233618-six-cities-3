@@ -3,6 +3,8 @@ import CitiesPlacesSection from '../../components/cities-places-section/cities-p
 import CitiesNoPlacesSection from '../../components/cities-no-places-section/cities-no-places-section';
 import type { Offer, City } from '../../types/offers';
 import { useState } from 'react';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { setCity } from '../../store/action';
 import cn from 'classnames';
 
 type MainScreenProprs = {
@@ -11,7 +13,7 @@ type MainScreenProprs = {
 };
 
 function MainScreen({ header, offers }: MainScreenProprs) {
-  const [currentCity, setCurrentCity] = useState('Amsterdam');
+  const currentCity = useAppSelector((state) => state.city);
   const [selectedOffer, setSelectedOffer] = useState({});
 
   const currentCityOffers = offers.filter(
@@ -20,8 +22,11 @@ function MainScreen({ header, offers }: MainScreenProprs) {
 
   const handleOffersItemHover = (offer: Offer) => setSelectedOffer(offer);
 
+  const dispatch = useAppDispatch();
+
   const handleCityTabClick = (city: City['name']) => {
-    setCurrentCity(city);
+    dispatch(setCity(city));
+    setSelectedOffer({});
   };
 
   return (

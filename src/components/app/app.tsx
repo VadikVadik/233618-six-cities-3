@@ -8,8 +8,15 @@ import PrivateRoute from '../private-route/private-route';
 import Header from '../header/header';
 import { AppRoute } from '../../const';
 import { offers } from '../../mocks/offers';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { setOffers } from '../../store/action';
 
 function App() {
+  const dispatch = useAppDispatch();
+  dispatch(setOffers(offers));
+
+  const offersList = useAppSelector((state) => state.offers);
+
   return (
     <BrowserRouter>
       <Routes>
@@ -18,7 +25,7 @@ function App() {
           element={
             <MainScreen
               header={<Header authorizationStatus />}
-              offers={offers}
+              offers={offersList}
             />
           }
         />
@@ -32,7 +39,7 @@ function App() {
             <PrivateRoute>
               <FavoritesScreen
                 header={<Header authorizationStatus />}
-                offers={offers}
+                offers={offersList}
               />
             </PrivateRoute>
           }

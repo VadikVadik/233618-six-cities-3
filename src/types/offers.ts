@@ -7,8 +7,10 @@ type Location = {
   zoom: number;
 };
 
+type CityName = (typeof CITIES)[number];
+
 type City = {
-  name: (typeof CITIES)[number];
+  name: CityName;
   location: Location;
 };
 
@@ -34,4 +36,4 @@ type FullOffer = Omit<Offer, 'previewImage'> & {
   maxAdults: number;
 };
 
-export type { Offer, FullOffer, City };
+export type { Offer, FullOffer, City, CityName };
