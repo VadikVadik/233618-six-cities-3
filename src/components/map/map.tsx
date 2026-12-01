@@ -25,10 +25,11 @@ const currentCustomIcon = leaflet.icon({
 function Map({ city, offers, selectedOffer }: mapProps) {
   const mapRef = useRef(null);
   const map = useMap(mapRef, city);
+  const { latitude, longitude } = city.location;
 
   useEffect(() => {
     if (map) {
-      map.panTo([city.location.latitude, city.location.longitude]);
+      map.panTo([latitude, longitude]);
 
       offers.forEach((offer) => {
         leaflet
@@ -47,7 +48,7 @@ function Map({ city, offers, selectedOffer }: mapProps) {
           .addTo(map);
       });
     }
-  }, [map, offers, selectedOffer, city]);
+  }, [map, offers, selectedOffer, latitude, longitude]);
 
   return <div style={{ height: '579px' }} ref={mapRef}></div>;
 }
