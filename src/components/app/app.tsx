@@ -6,16 +6,19 @@ import OfferScreen from '../../pages/offer-screen/offer-screen';
 import NotFoundScreen from '../../pages/not-found-screen/not-found-screen';
 import PrivateRoute from '../private-route/private-route';
 import Header from '../header/header';
+import LoadingScreen from '../../pages/loading-screen/loading-screen';
 import { AppRoute } from '../../const';
-import { offers } from '../../mocks/offers';
-import { useAppDispatch, useAppSelector } from '../../hooks';
-import { setOffers } from '../../store/action';
+import { useAppSelector } from '../../hooks';
 
 function App() {
-  const dispatch = useAppDispatch();
-  dispatch(setOffers(offers));
-
+  const isOffersDataLoading = useAppSelector(
+    (state) => state.isOffersDataLoading,
+  );
   const offersList = useAppSelector((state) => state.offers);
+
+  if (isOffersDataLoading) {
+    return <LoadingScreen />;
+  }
 
   return (
     <BrowserRouter>

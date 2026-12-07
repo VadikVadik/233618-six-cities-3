@@ -6,6 +6,12 @@ enum AppRoute {
   NOT_FOUND = '*',
 }
 
+enum APIRoute {
+  Offers = '/offers',
+  Login = '/login',
+  Logout = '/logout',
+}
+
 const CITIES = [
   'Paris',
   'Cologne',
@@ -32,6 +38,7 @@ const SRC_MARKER_CURRENT = '../img/pin-active.svg';
 
 export {
   AppRoute,
+  APIRoute,
   CITIES,
   SRC_MARKER_CURRENT,
   SRC_MARKER_DEFAULT,
