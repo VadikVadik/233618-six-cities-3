@@ -5,8 +5,8 @@ import OfferGallery from '../../components/offer-gallery/offer-gallery';
 import OfferHost from '../../components/offer-host/offer-host';
 import { reviews } from '../../mocks/reviews';
 import { offer } from '../../mocks/offer';
-import { getNearOffers } from '../../mocks/offers';
 import { calcRatingPercent } from '../../utils/common';
+import type { Offer } from '../../types/offers';
 
 type OfferScreenProprs = {
   header: JSX.Element;
@@ -15,7 +15,8 @@ type OfferScreenProprs = {
 function OfferScreen({ header }: OfferScreenProprs) {
   const { isPremium, title, rating, type, bedrooms, maxAdults, price, goods } =
     offer;
-  const nearPlaces = getNearOffers(offer.id);
+  // Загрузка соседних предложений будет реализована в следующем задании
+  const nearPlaces: Offer[] = [];
 
   return (
     <div className="page">
