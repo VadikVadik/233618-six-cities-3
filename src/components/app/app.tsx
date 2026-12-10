@@ -33,31 +33,23 @@ function App() {
       <Routes>
         <Route
           path={AppRoute.ROOT}
-          element={
-            <MainScreen
-              header={<Header authorizationStatus />}
-              offers={offersList}
-            />
-          }
+          element={<MainScreen header={<Header />} offers={offersList} />}
         />
         <Route
           path={AppRoute.LOGIN}
-          element={<LoginScreen header={<Header authorizationStatus />} />}
+          element={<LoginScreen header={<Header />} />}
         />
         <Route
           path={AppRoute.FAVORITES}
           element={
             <PrivateRoute>
-              <FavoritesScreen
-                header={<Header authorizationStatus />}
-                offers={offersList}
-              />
+              <FavoritesScreen header={<Header />} offers={offersList} />
             </PrivateRoute>
           }
         />
         <Route
           path={AppRoute.OFFER}
-          element={<OfferScreen header={<Header authorizationStatus />} />}
+          element={<OfferScreen header={<Header />} />}
         />
         <Route path={AppRoute.NOT_FOUND} element={<NotFoundScreen />} />
       </Routes>
