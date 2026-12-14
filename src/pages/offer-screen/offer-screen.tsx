@@ -8,8 +8,8 @@ import NotFoundScreen from '../not-found-screen/not-found-screen';
 import { calcRatingPercent } from '../../utils/common';
 import { useParams } from 'react-router-dom';
 import { api } from '../../store';
-import { useState, useEffect, useCallback } from 'react';
-import { APIRoute } from '../../const';
+import { useState, useEffect } from 'react';
+import { ApiRoute } from '../../const';
 import type { FullOffer, Offer } from '../../types/offers';
 
 type OfferScreenProprs = {
@@ -22,21 +22,23 @@ function OfferScreen({ header }: OfferScreenProprs) {
   const [offer, setOffer] = useState<FullOffer | null>(null);
   const [nearOffers, setNearOffers] = useState<Offer[]>([]);
 
-  const fetchOffer = useCallback(async () => {
-    try {
-      const { data } = await api.get<FullOffer>(`${APIRoute.Offers}/${id}`);
-      setOffer(data);
-    } catch {
-      setOfferNotFound(true);
-    }
-  }, [id]);
-
-  const fetchNearOffers = useCallback(async () => {
-    const { data } = await api.get<Offer[]>(`${APIRoute.Offers}/${id}/nearby`);
-    setNearOffers(data);
-  }, [id]);
-
   useEffect(() => {
+    const fetchOffer = async () => {
+      try {
+        const { data } = await api.get<FullOffer>(`${ApiRoute.OFFERS}/${id}`);
+        setOffer(data);
+      } catch {
+        setOfferNotFound(true);
+      }
+    };
+
+    const fetchNearOffers = async () => {
+      const { data } = await api.get<Offer[]>(
+        `${ApiRoute.OFFERS}/${id}/nearby`,
+      );
+      setNearOffers(data);
+    };
+
     if (id && (offer === null || offer.id !== id)) {
       fetchOffer();
       fetchNearOffers();

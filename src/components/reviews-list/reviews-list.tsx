@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { Review } from '../../types/reviews';
 import { api } from '../../store';
-import { APIRoute } from '../../const';
+import { ApiRoute } from '../../const';
 import ReviewsForm from '../reviews-form/reviews-form';
 import ReviewsItem from '../reviews-item/reviews-item';
 
@@ -13,7 +13,7 @@ function ReviewsList({ offerId }: ReviewsListProps) {
   const [reviews, setReviews] = useState<Review[]>([]);
 
   const fetchReviews = useCallback(async () => {
-    const { data } = await api.get<Review[]>(`${APIRoute.Comments}/${offerId}`);
+    const { data } = await api.get<Review[]>(`${ApiRoute.COMMENTS}/${offerId}`);
     setReviews(data);
   }, [offerId]);
 

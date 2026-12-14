@@ -12,7 +12,7 @@ function PrivateRoute({ children }: PrivaterouteProps) {
     (state) => state.authorizationStatus,
   );
 
-  return authorizationStatus === AuthorizationStatus.Auth ? (
+  return authorizationStatus === AuthorizationStatus.AUTH ? (
     children
   ) : (
     <Navigate to={AppRoute.LOGIN} />
