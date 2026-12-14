@@ -2,7 +2,7 @@ import { useState, ChangeEvent, Fragment } from 'react';
 import { useParams } from 'react-router-dom';
 import { useAppSelector } from '../../hooks';
 import { api } from '../../store';
-import { APIRoute } from '../../const';
+import { ApiRoute } from '../../const';
 import { AuthorizationStatus } from '../../const';
 import type { FormEvent } from 'react';
 
@@ -27,7 +27,7 @@ function ReviewsForm({ newReviewHandler }: ReviewsFormProprs) {
   const [userReview, setUserReview] = useState('');
   const { id } = useParams();
 
-  if (authorizationStatus !== AuthorizationStatus.Auth) {
+  if (authorizationStatus !== AuthorizationStatus.AUTH) {
     return;
   }
 
@@ -50,7 +50,7 @@ function ReviewsForm({ newReviewHandler }: ReviewsFormProprs) {
   ) => setUserReview(target.value);
 
   const sendComment = async (comment: string, rating: number) => {
-    await api.post(`${APIRoute.Comments}/${id}`, { comment, rating });
+    await api.post(`${ApiRoute.COMMENTS}/${id}`, { comment, rating });
   };
 
   const handleSubmit = (evt: FormEvent<HTMLFormElement>) => {

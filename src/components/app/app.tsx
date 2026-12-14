@@ -22,7 +22,7 @@ function App() {
   const offersList = useAppSelector((state) => state.offers);
 
   if (
-    authorizationStatus === AuthorizationStatus.Unknown ||
+    authorizationStatus === AuthorizationStatus.UNKNOWN ||
     isOffersDataLoading
   ) {
     return <LoadingScreen />;

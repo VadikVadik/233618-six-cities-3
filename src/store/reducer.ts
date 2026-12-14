@@ -8,17 +8,13 @@ import {
   setError,
   setUserData,
 } from './action';
-import {
-  INITIAL_CITY,
-  DEFAULT_SORTING_TYPE,
-  AuthorizationStatus,
-} from '../const';
-import type { Offer } from '../types/offers';
+import { CITIES, AuthorizationStatus, SortingTypes } from '../const';
+import type { City, Offer } from '../types/offers';
 import type { SortingType } from '../types/sorting';
 import type { UserData } from '../types/user';
 
 type InitialState = {
-  city: string;
+  city: City['name'];
   offers: Offer[];
   sortingType: SortingType;
   isOffersDataLoading: boolean;
@@ -28,11 +24,11 @@ type InitialState = {
 };
 
 const initialState: InitialState = {
-  city: INITIAL_CITY,
+  city: CITIES[0],
   offers: [],
-  sortingType: DEFAULT_SORTING_TYPE,
+  sortingType: SortingTypes.POPULAR,
   isOffersDataLoading: false,
-  authorizationStatus: AuthorizationStatus.Unknown,
+  authorizationStatus: AuthorizationStatus.UNKNOWN,
   error: null,
   user: null,
 };

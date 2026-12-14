@@ -13,7 +13,7 @@ function HeaderNavigation() {
   return (
     <nav className="header__nav">
       <ul className="header__nav-list">
-        {authorizationStatus === AuthorizationStatus.Auth && user ? (
+        {authorizationStatus === AuthorizationStatus.AUTH && user ? (
           <>
             <li className="header__nav-item user">
               <Link
