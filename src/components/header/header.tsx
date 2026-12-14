@@ -1,8 +1,11 @@
 import HeaderNavigation from '../header-navigation/header-navigation';
 import Logo from '../logo/logo';
-import { useLocation } from 'react-router-dom';
+import { useLocation, matchPath } from 'react-router-dom';
+import { AppRoute } from '../../const';
 
 function Header() {
+  const { pathname } = useLocation();
+
   return (
     <header className="header">
       <div className="container">
@@ -10,7 +13,7 @@ function Header() {
           <div className="header__left">
             <Logo />
           </div>
-          {useLocation().pathname !== '/login' && <HeaderNavigation />}
+          {!matchPath(pathname, AppRoute.LOGIN) && <HeaderNavigation />}
         </div>
       </div>
     </header>

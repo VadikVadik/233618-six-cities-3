@@ -2,17 +2,14 @@ import FavoritePlaceCard from '../../components/favorite-place-card/favorite-pla
 import type { Offer } from '../../types/offers';
 
 type FavoritesScreenProprs = {
-  header: JSX.Element;
   offers: Offer[];
 };
 
-function FavoritesScreen({ header, offers }: FavoritesScreenProprs) {
+function FavoritesScreen({ offers }: FavoritesScreenProprs) {
   const favoritesOffers = offers.filter((offer) => offer.isFavorite);
   const cities = [...new Set(favoritesOffers.map((offer) => offer.city.name))];
   return (
-    <div className="page">
-      {header}
-
+    <>
       <main className="page__main page__main--favorites">
         <div className="page__favorites-container container">
           <section className="favorites">
@@ -51,7 +48,7 @@ function FavoritesScreen({ header, offers }: FavoritesScreenProprs) {
           />
         </a>
       </footer>
-    </div>
+    </>
   );
 }
 

@@ -9,11 +9,10 @@ import { SortingTypes } from '../../const';
 import cn from 'classnames';
 
 type MainScreenProprs = {
-  header: JSX.Element;
   offers: Offer[];
 };
 
-function MainScreen({ header, offers }: MainScreenProprs) {
+function MainScreen({ offers }: MainScreenProprs) {
   const currentCity = useAppSelector((state) => state.city);
   const [selectedOffer, setSelectedOffer] = useState({});
 
@@ -32,35 +31,28 @@ function MainScreen({ header, offers }: MainScreenProprs) {
   };
 
   return (
-    <div className="page page--gray page--main">
-      {header}
-
-      <main className="page__main page__main--index">
-        <h1 className="visually-hidden">Cities</h1>
-        <CityTabsList
-          currentCity={currentCity}
-          onTabClick={handleCityTabClick}
-        />
-        <div className="cities">
-          <div
-            className={cn('cities__places-container', 'container', {
-              'cities__places-container--empty': !currentCityOffers.length,
-            })}
-          >
-            {currentCityOffers.length ? (
-              <CitiesPlacesSection
-                offers={currentCityOffers}
-                city={currentCity}
-                onOfferHover={handleOffersItemHover}
-                selectedOffer={selectedOffer}
-              />
-            ) : (
-              <CitiesNoPlacesSection city={currentCity} />
-            )}
-          </div>
+    <main className="page__main page__main--index">
+      <h1 className="visually-hidden">Cities</h1>
+      <CityTabsList currentCity={currentCity} onTabClick={handleCityTabClick} />
+      <div className="cities">
+        <div
+          className={cn('cities__places-container', 'container', {
+            'cities__places-container--empty': !currentCityOffers.length,
+          })}
+        >
+          {currentCityOffers.length ? (
+            <CitiesPlacesSection
+              offers={currentCityOffers}
+              city={currentCity}
+              onOfferHover={handleOffersItemHover}
+              selectedOffer={selectedOffer}
+            />
+          ) : (
+            <CitiesNoPlacesSection city={currentCity} />
+          )}
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
 
