@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { SortingTypes } from '../../const';
 import { useAppSelector, useAppDispatch } from '../../hooks';
-import { setSortingType } from '../../store/action';
+import { setSortingType } from '../../store/app-process/app-process';
+import { getSortingType } from '../../store/app-process/selectors';
 import type { SortingType } from '../../types/sorting';
 import cn from 'classnames';
 
 function PlacesSorting() {
   const [isActive, setIsActive] = useState(false);
-  const activeOption = useAppSelector((state) => state.sortingType);
+  const activeOption = useAppSelector(getSortingType);
   const sortingTypes = Object.values(SortingTypes);
 
   const dispatch = useAppDispatch();

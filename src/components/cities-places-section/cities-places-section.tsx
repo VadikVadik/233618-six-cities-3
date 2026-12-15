@@ -4,22 +4,23 @@ import PlacesList from '../places-list/places-list';
 import Map from '../map/map';
 import { Sorting } from '../../utils/sorting';
 import { useAppSelector } from '../../hooks';
+import { useState, useCallback } from 'react';
+import { getSortingType } from '../../store/app-process/selectors';
 
 type CitiesPlacesSectionProps = {
   offers: Offer[];
   city: string;
-  onOfferHover: (offer: Offer) => void;
-  selectedOffer: Offer | Record<string, never>;
 };
 
-function CitiesPlacesSection({
-  offers,
-  city,
-  onOfferHover,
-  selectedOffer,
-}: CitiesPlacesSectionProps) {
-  const sortingType = useAppSelector((state) => state.sortingType);
+function CitiesPlacesSection({ offers, city }: CitiesPlacesSectionProps) {
+  const [selectedOffer, setSelectedOffer] = useState({});
+  const sortingType = useAppSelector(getSortingType);
   const sortedOffers = Sorting[sortingType]([...offers]);
+
+  const onOfferHover = useCallback(
+    (offer: Offer) => setSelectedOffer(offer),
+    [],
+  );
 
   return (
     <>

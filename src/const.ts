@@ -20,6 +20,12 @@ enum AuthorizationStatus {
   UNKNOWN = 'UNKNOWN',
 }
 
+enum NameSpace {
+  DATA = 'DATA',
+  USER = 'USER',
+  APP = 'APP',
+}
+
 const CITIES = [
   'Paris',
   'Cologne',
@@ -38,15 +44,14 @@ const SortingTypes = {
 
 const SRC_MARKER_DEFAULT = '../img/pin.svg';
 const SRC_MARKER_CURRENT = '../img/pin-active.svg';
-const TIMEOUT_SHOW_ERROR = 3000;
 
 export {
   AppRoute,
   ApiRoute,
   AuthorizationStatus,
+  NameSpace,
   CITIES,
   SRC_MARKER_CURRENT,
   SRC_MARKER_DEFAULT,
   SortingTypes,
-  TIMEOUT_SHOW_ERROR,
 };
