@@ -1,65 +1,41 @@
 import { AxiosInstance } from 'axios';
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import {
-  loadOffers,
-  setOffersDataLoadingStatus,
-  requireAuthorization,
-  setError,
-  redirectToRoute,
-  setUserData,
-} from './action';
+import { redirectToRoute } from './action';
 import { saveToken, dropToken } from '../services/token';
-import {
-  ApiRoute,
-  AuthorizationStatus,
-  TIMEOUT_SHOW_ERROR,
-  AppRoute,
-} from '../const';
-import { store } from '.';
+import { ApiRoute, AppRoute } from '../const';
 import type { AppDispatch, State } from '../types/state';
 import type { Offer } from '../types/offers';
 import type { AuthData } from '../types/auth-data';
 import type { UserData } from '../types/user';
 
-const clearErrorAction = createAsyncThunk('clearError', () => {
-  setTimeout(() => store.dispatch(setError(null)), TIMEOUT_SHOW_ERROR);
-});
-
 const fetchOffersAction = createAsyncThunk<
-  void,
+  Offer[],
   undefined,
   {
     dispatch: AppDispatch;
     state: State;
     extra: AxiosInstance;
   }
->('data/fetchOffers', async (_arg, { dispatch, extra: api }) => {
-  dispatch(setOffersDataLoadingStatus(true));
+>('data/fetchOffers', async (_arg, { extra: api }) => {
   const { data } = await api.get<Offer[]>(ApiRoute.OFFERS);
-  dispatch(setOffersDataLoadingStatus(false));
-  dispatch(loadOffers(data));
+  return data;
 });
 
 const checkAuthAction = createAsyncThunk<
-  void,
+  UserData,
   undefined,
   {
     dispatch: AppDispatch;
     state: State;
     extra: AxiosInstance;
   }
->('user/checkAuth', async (_arg, { dispatch, extra: api }) => {
-  try {
-    const { data } = await api.get<UserData>(ApiRoute.LOGIN);
-    dispatch(requireAuthorization(AuthorizationStatus.AUTH));
-    dispatch(setUserData(data));
-  } catch {
-    dispatch(requireAuthorization(AuthorizationStatus.NO_AUTH));
-  }
+>('user/checkAuth', async (_arg, { extra: api }) => {
+  const { data } = await api.get<UserData>(ApiRoute.LOGIN);
+  return data;
 });
 
 const loginAction = createAsyncThunk<
-  void,
+  UserData,
   AuthData,
   {
     dispatch: AppDispatch;
@@ -75,9 +51,8 @@ const loginAction = createAsyncThunk<
     });
 
     saveToken(data.token);
-    dispatch(setUserData(data));
-    dispatch(requireAuthorization(AuthorizationStatus.AUTH));
     dispatch(redirectToRoute(AppRoute.ROOT));
+    return data;
   },
 );
 
@@ -89,17 +64,9 @@ const logoutAction = createAsyncThunk<
     state: State;
     extra: AxiosInstance;
   }
->('user/logout', async (_arg, { dispatch, extra: api }) => {
+>('user/logout', async (_arg, { extra: api }) => {
   await api.delete(ApiRoute.LOGOUT);
   dropToken();
-  dispatch(setUserData(null));
-  dispatch(requireAuthorization(AuthorizationStatus.NO_AUTH));
 });
 
-export {
-  clearErrorAction,
-  fetchOffersAction,
-  checkAuthAction,
-  loginAction,
-  logoutAction,
-};
+export { fetchOffersAction, checkAuthAction, loginAction, logoutAction };

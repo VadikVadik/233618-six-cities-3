@@ -4,6 +4,7 @@ import { useAppSelector } from '../../hooks';
 import { api } from '../../store';
 import { ApiRoute } from '../../const';
 import { AuthorizationStatus } from '../../const';
+import { getAuthorizationStatus } from '../../store/user-process/selectors';
 import type { FormEvent } from 'react';
 
 type ReviewsFormProprs = {
@@ -19,9 +20,7 @@ const initialRatings = [
 ];
 
 function ReviewsForm({ newReviewHandler }: ReviewsFormProprs) {
-  const authorizationStatus = useAppSelector(
-    (state) => state.authorizationStatus,
-  );
+  const authorizationStatus = useAppSelector(getAuthorizationStatus);
 
   const [userRatings, setUserRatings] = useState(initialRatings);
   const [userReview, setUserReview] = useState('');

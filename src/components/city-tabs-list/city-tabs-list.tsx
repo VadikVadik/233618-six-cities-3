@@ -1,14 +1,21 @@
 import { Link } from 'react-router-dom';
+import { useAppSelector, useAppDispatch } from '../../hooks';
+import { setCity, setSortingType } from '../../store/app-process/app-process';
+import { getCity } from '../../store/app-process/selectors';
+import { SortingTypes } from '../../const';
 import { CITIES } from '../../const';
 import type { City } from '../../types/offers';
 import cn from 'classnames';
 
-type CityTabsListProps = {
-  currentCity: string;
-  onTabClick: (city: City['name']) => void;
-};
+function CityTabsList() {
+  const currentCity = useAppSelector(getCity);
+  const dispatch = useAppDispatch();
 
-function CityTabsList({ currentCity, onTabClick }: CityTabsListProps) {
+  const onTabClick = (city: City['name']) => {
+    dispatch(setCity(city));
+    dispatch(setSortingType(SortingTypes.POPULAR));
+  };
+
   return (
     <div className="tabs">
       <section className="locations container">
@@ -20,7 +27,10 @@ function CityTabsList({ currentCity, onTabClick }: CityTabsListProps) {
                   'tabs__item--active': city === currentCity,
                 })}
                 to="#"
-                onClick={() => onTabClick(city)}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onTabClick(city);
+                }}
               >
                 <span>{city}</span>
               </Link>
